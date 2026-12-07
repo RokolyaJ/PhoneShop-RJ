@@ -78,3 +78,15 @@ def delete_phone(phone_id):
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)
+@app.route("/analytics/inventory-value")
+def inventory_value():
+    phones = Phone.query.all()
+
+    total_value = sum(
+        phone.price * phone.stock
+        for phone in phones
+    )
+
+    return jsonify({
+        "inventory_value": total_value
+    })

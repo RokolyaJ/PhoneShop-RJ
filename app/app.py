@@ -76,10 +76,10 @@ def delete_phone(phone_id):
     return jsonify({"message": "Phone deleted"})
 
 
-if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000)
+
 @app.route("/analytics/inventory-value")
 def inventory_value():
+
     phones = Phone.query.all()
 
     total_value = sum(
@@ -90,3 +90,23 @@ def inventory_value():
     return jsonify({
         "inventory_value": total_value
     })
+@app.route("/analytics/low-stock")
+def low_stock():
+
+    phones = Phone.query.filter(
+        Phone.stock < 5
+    ).all()
+
+    return jsonify([
+        {
+            "id": p.id,
+            "brand": p.brand,
+            "model": p.model,
+            "stock": p.stock
+        }
+        for p in phones
+    ])
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000)
+

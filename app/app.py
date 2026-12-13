@@ -1,11 +1,12 @@
 import os
 from flask import Flask, jsonify, request
+from prometheus_flask_exporter import PrometheusMetrics
 
 from models import db, Phone
 from database import init_db
 
 app = Flask(__name__)
-
+metrics = PrometheusMetrics(app)
 app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv(
     "DATABASE_URL",
     "sqlite:///phones.db"
